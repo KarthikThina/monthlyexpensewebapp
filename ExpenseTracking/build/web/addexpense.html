@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Expense | Expense Tracker</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script>
+        // Subcategory list as per your database table
+        const subcategories = {
+            1: ["Breakfast", "Lunch", "Dinner", "Snacks", "Groceries"],
+            2: ["Bus", "Train", "Taxi", "Fuel", "Auto"],
+            3: ["Clothes", "Footwear", "Accessories", "Gadgets"],
+            4: ["Electricity", "Water", "Internet", "Mobile Recharge", "Rent"],
+            5: ["Doctor", "Medicine", "Hospital", "Lab Tests"],
+            6: ["Movie", "Games", "Trip", "Music"],
+            7: ["Others"]
+        };
+
+        function loadSubCategory() {
+            let category = document.getElementById("category_id").value;
+            let subcat = document.getElementById("subcategory");
+
+            subcat.innerHTML = '<option value="">-- Select Subcategory --</option>';
+
+            if (category in subcategories) {
+                subcategories[category].forEach(sc => {
+                    let opt = document.createElement("option");
+                    opt.value = sc;
+                    opt.text = sc;
+                    subcat.add(opt);
+                });
+            }
+        }
+    </script>
+
+</head>
+
+<body style="background:#eef2f7;">
+
+    <div class="container mt-5">
+
+        <div class="card shadow-lg p-4" style="max-width: 600px; margin: auto;">
+            <h3 class="mb-3 text-center">Add New Expense</h3>
+
+            <form action="addexpense.jsp" method="post">
+
+                <!-- Date -->
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="expense_date" class="form-control" required>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label class="form-label">Category</label>
+                    <select name="category_id" id="category_id" class="form-select" required onchange="loadSubCategory()">
+                        <option value="" >-- Select Category --</option>
+                        <option value="1">Food</option>
+                        <option value="2">Transport</option>
+                        <option value="3">Shopping</option>
+                        <option value="4">Bills</option>
+                        <option value="5">Medical</option>
+                        <option value="6">Entertainment</option>
+                        <option value="7">Other</option>
+                    </select>
+                </div>
+
+                <!-- Subcategory dropdown -->
+                <div class="mb-3">
+                    <label class="form-label">Subcategory</label>
+                    <select name="subcategory" id="subcategory" class="form-select">
+                        <option value="">-- Select Subcategory --</option>
+                    </select>
+                </div>
+
+                <!-- Amount -->
+                <div class="mb-3">
+                    <label class="form-label">Amount (₹)</label>
+                    <input type="number" step="0.01" name="amount" class="form-control" required>
+                </div>
+
+                <!-- Note -->
+                <div class="mb-3">
+                    <label class="form-label">Note</label>
+                    <textarea name="note" class="form-control" rows="3" placeholder="Optional"></textarea>
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">Add Expense</button>
+
+                <p class="text-center mt-3">
+                    <a href="dashboard.html">Back to Dashboard</a>
+                </p>
+
+            </form>
+        </div>
+
+    </div>
+
+</body>
+</html>
